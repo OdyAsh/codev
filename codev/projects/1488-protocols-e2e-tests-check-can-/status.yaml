@@ -1,7 +1,7 @@
 id: '1488'
 title: protocols-e2e-tests-check-can-
 protocol: spir
-phase: plan
+phase: implement
 plan_phases: []
 current_plan_phase: null
 gates:
@@ -18,11 +18,13 @@ gates:
   verify-approval:
     status: pending
 iteration: 1
-build_complete: true
+build_complete: false
 history: []
 started_at: '2026-11-28T11:27:58.500Z'
-updated_at: '2026-11-28T16:30:16.714Z'
+updated_at: '2026-11-28T16:30:22.535Z'
 context_refreshes:
   - boundary: enter:plan
     at: '2026-11-28T16:19:16.660Z'
     acknowledged_at: '2026-11-28T16:20:32.128Z'
+  - boundary: enter:implement
+    at: '2026-11-28T16:30:22.533Z'
