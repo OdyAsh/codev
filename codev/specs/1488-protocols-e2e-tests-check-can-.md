@@ -160,14 +160,16 @@ skip message proves impractical to express portably.
 
 **Important** (shapes design)
 
-- Should the vestigial `"optional": true` be removed from the three checks as part of this
-  change, or left untouched? (Leaning: remove it, since it is dead and misleading — but it
-  is not required for correctness.)
+- None outstanding. (Resolved during specify review: the vestigial `"optional": true`
+  will be removed from all three checks — it is dead and misleading; and the skip message
+  wording is standardized to `e2e tests skipped (no test:e2e script)` across all three
+  protocols.)
 
 **Nice-to-know** (optimization)
 
-- Should the explicit skip message wording be standardized across all three protocols
-  (e.g. exactly `e2e tests skipped (no test:e2e script)`)? (Leaning: yes, identical string.)
+- Whether to factor the probe into a shared shell snippet rather than repeating the literal
+  command in six files. (Leaning: keep the literal identical string in all six — the
+  protocol files are consumed independently and a shared include would couple them.)
 
 ## Test Scenarios
 
