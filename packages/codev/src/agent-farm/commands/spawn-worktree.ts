@@ -1211,12 +1211,12 @@ export async function startBuilderSession(
   // double space included, so session-less scripts stay byte-identical.
   const withRole = roleContent ? `${launchCmd} ${roleFragment}` : launchCmd;
   const envBlock = envExportBlock({ ...roleEnv, ...reporter.env });
-  // Opencode reads the prompt from stdin (via --), not as a positional arg.
-  // Passing it as argv causes EPIPE on Windows (the prompt text gets concatenated
-  // with the cwd path). Use stdin piping for opencode; argv for claude/codex.
+  // Opencode reads the prompt from stdin, not as a positional arg. Passing it as
+  // argv causes EPIPE on Windows (the prompt text gets concatenated with the cwd
+  // path). Use a temp file + stdin redirect for opencode; argv for claude/codex.
   const isOpencode = baseCmd.includes('opencode');
   const promptArg = isOpencode
-    ? `-- < "$(cat '${scriptLocalPath(promptFile)}')"`
+    ? `< '${scriptLocalPath(promptFile)}'`
     : `"$(cat '${scriptLocalPath(promptFile)}')"`;
   const freshCommand = `${withRole} ${promptArg}`;
 
